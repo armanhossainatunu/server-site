@@ -1,3 +1,4 @@
 node_modules
 .env
 finease-app-firebase-adminsdk.json
+.vercel

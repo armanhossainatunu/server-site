@@ -22,14 +22,10 @@ const client = new MongoClient(uri, {
         deprecationErrors: true,
     }
 });
-
-
-
-
+// firebase admin initialize
 admin.initializeApp({
     credential: admin.credential.cert(serviceAccount)
 });
-
 
 // firebase auth
 const verifyToken = async (req, res, next) => {
@@ -59,10 +55,9 @@ const verifyToken = async (req, res, next) => {
 async function run() {
     try {
 
-        await client.connect()
+        // await client.connect()
         const FinEase_db = client.db('FinEase_db')
         const transactionsCollection = FinEase_db.collection('transactions')
-
 
         // transactions post
         app.post('/myTransactions', verifyToken, async (req, res) => {
@@ -94,10 +89,8 @@ async function run() {
         }
         )
 
-
-
         //  UPDATE product by id
-        app.put("/myTransactions/update/:id", async (req, res) => {
+        app.put("/transactions/update/:id",async (req, res) => {
             const { id } = req.params;
             const data = req.body;
             const objectId = new ObjectId(id)
@@ -117,12 +110,7 @@ async function run() {
             res.send(result);
         });
 
-
-
-        await client.db('admin').command({ ping: 1 })
-        console.log('Pinged your deployment. You successfully connected to MongoDB!');
-
-
+        // await client.db('admin').command({ ping: 1 })
 
     }
     finally {
@@ -138,7 +126,3 @@ app.get('/', (req, res) => {
 app.listen(port, () => {
     console.log(`FinEase Server is running on port ${port}`)
 })
-
-
-// FinEase_db user:
-// password: 2UUvBptT5RDLgG2h
